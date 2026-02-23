@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Slots</title>
+</head>
+<body>
+    <h1>Available Slots</h1>
+    {% if slots %}
+        <ul>
+        {% for slot in slots %}
+            <li>
+                {{ slot.start_time }} to {{ slot.end_time }}
+                <form action="/book" method="post" style="display:inline;">
+                    <input type="hidden" name="slot_id" value="{{ slot.id }}">
+                    Name: <input type="text" name="user_name" required>
+                    <input type="submit" value="Book Now">
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No available slots at the moment.</p>
+    {% endif %}
+    <p><a href="/booked">View booked slots</a></p>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Status</title>
+</head>
+<body>
+    <h1>Booking Status</h1>
+    <p>{{ message }}</p>
+    <a href="/">Go Home</a>
+    <p><a href="/booked">View booked slots</a></p>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booked Slots</title>
+</head>
+<body>
+    <h1>Booked Slots</h1>
+    {% if bookings %}
+        <ul>
+        {% for booking in bookings %}
+            <li>
+                {{ booking.start_time }} to {{ booking.end_time }} (Booked by: {{ booking.user_name }})
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No slots are currently booked.</p>
+    {% endif %}
+    <a href="/">Go Home</a>
+</body>
+</html>

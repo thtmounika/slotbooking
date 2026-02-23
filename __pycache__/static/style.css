@@ -1,0 +1,6 @@
+.card {
+  border-radius: 1rem;
+}
+.table th, .table td {
+  vertical-align: middle !important;
+}

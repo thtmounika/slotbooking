@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <!-- Add Multiple Slots Panel -->
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm p-4">
+      <h4 class="mb-3">Add Multiple Slots</h4>
+      <form method="POST" action="{{ url_for('create_slots_bulk') }}">
+        <div class="mb-3">
+          <label class="form-label">Slot Title</label>
+          <input type="text" name="title" class="form-control" placeholder="e.g., Football Turf" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Start Time</label>
+          <input type="datetime-local" name="start_time" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Number of Hours</label>
+          <input type="number" name="num_hours" class="form-control" min="1" max="24" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Add Slots</button>
+      </form>
+    </div>
+  </div>
+  <!-- Existing Slots Table -->
+  <div class="col-md-8">
+    <div class="card shadow-sm p-4">
+      <h4 class="mb-3">Existing Slots</h4>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">Date</th>
+              <th scope="col">Time</th>
+              <th scope="col">Status</th>
+              <th scope="col">Booked By</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for slot in slots %}
+            <tr>
+              <td>{{ slot.title }}</td>
+              <td>{{ slot.slot_time.strftime('%d-%b-%Y') if slot.slot_time else slot.slot_time }}</td>
+              <td>{{ slot.slot_time.strftime('%I:%M %p') if slot.slot_time else slot.slot_time }}</td>
+              <td>
+                {% if slot.is_booked %}
+                  <span class="badge bg-danger">Booked</span>
+                {% else %}
+                  <span class="badge bg-success">Available</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if slot.is_booked and slot.booked_by %}
+                  <span class="fw-bold">{{ slot.booked_by }}</span>
+                {% else %}
+                  <span class="text-muted">-</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if not slot.is_booked %}
+                  <a href="{{ url_for('delete_slot', slot_id=slot.id) }}" class="btn btn-sm btn-outline-danger">Delete</a>
+                {% else %}
+                  <span class="text-muted">-</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

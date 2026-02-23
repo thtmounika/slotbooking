@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="text-center">
+        <h1 class="fw-bold mb-3">Welcome to SlotBooking!</h1>
+        <p class="lead mb-4">
+          <strong>SlotBooking</strong> is your one-stop solution for booking sports and event facilities online.<br>
+          <br>
+          <b>User features:</b>
+        </p>
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item">Browse all available slots for your favorite sports or venues—hour-by-hour!</li>
+          <li class="list-group-item">Book instantly with real-time updates and see who has already booked each slot.</li>
+        </ul>
+        <b>Admin features:</b>
+        <ul class="list-group list-group-flush mb-4">
+          <li class="list-group-item">Add new facilities and quickly generate multiple hourly slots in one click.</li>
+          <li class="list-group-item">See booking status and who is using each slot.</li>
+        </ul>
+        <p>
+          Whether you’re playing, managing, or organizing, SlotBooker makes scheduling simple, transparent, and efficient!
+        </p>
+        {% if not session.get('user_id') %}
+          <a class="btn btn-primary btn-lg mt-2" href="{{ url_for('login') }}">Start Booking Now</a>
+        {% else %}
+          <a class="btn btn-success btn-lg mt-2" href="{{ url_for('user_dashboard') }}">Go to Dashboard</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
